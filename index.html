@@ -131,14 +131,14 @@ section{position:relative;z-index:1}
 .cf-reset{font-size:11px;color:var(--muted);cursor:pointer;border:1px solid var(--border);padding:5px 14px;border-radius:100px;transition:all .2s;letter-spacing:.08em;font-weight:500}
 .cf-reset:hover{color:var(--gold);border-color:var(--gold);background:rgba(184,151,42,.06)}
 .fabric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.fabric-card{background:var(--white);border:1px solid var(--border2);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 4px 24px rgba(60,40,10,.07);transition:transform .4s cubic-bezier(.23,1,.32,1),box-shadow .4s,border-color .3s;cursor:none;position:relative;}
+.fabric-card{background:var(--white);border:1px solid var(--border2);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 4px 24px rgba(60,40,10,.07);transition:transform .4s cubic-bezier(.23,1,.32,1),box-shadow .4s,border-color .3s;cursor:none;position:relative;display:flex;flex-direction:column;}
 .fabric-card:hover{transform:translateY(-10px) scale(1.01);box-shadow:0 30px 70px rgba(60,40,10,.15),0 0 0 1px var(--border);border-color:var(--border);}
-.fc-img{width:100%;aspect-ratio:16/10;overflow:hidden;position:relative;background:var(--cream2)}
+.fc-img{width:100%;height:clamp(190px,20vw,260px);max-height:300px;overflow:hidden;position:relative;background:var(--cream2);flex:0 0 auto}
 .fc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .fabric-card:hover .fc-img img{transform:scale(1.06)}
 .fc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,20,16,.55) 0%,transparent 50%)}
 .fc-gsm-tag{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid var(--border);padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;color:var(--gold);letter-spacing:.08em;box-shadow:0 2px 8px rgba(60,40,10,.1);}
-.fc-body{padding:22px 24px 26px;margin-top:12px}
+.fc-body{padding:26px 24px 26px;margin-top:0;flex:1 1 auto}
 .fc-color-dots{display:flex;gap:7px;margin-bottom:12px}
 .fc-dot{width:15px;height:15px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);box-shadow:0 2px 6px rgba(0,0,0,.15);transition:transform .2s;cursor:pointer}
 .fc-dot:hover{transform:scale(1.4)}
@@ -207,6 +207,17 @@ section{position:relative;z-index:1}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .fsub{width:100%;padding:16px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--white);border:none;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 30px rgba(184,151,42,.35);transition:transform .25s,box-shadow .25s;margin-top:8px;}
 .fsub:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(184,151,42,.5)}
+.fabric-entry-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 16px;flex-wrap:wrap}
+.fabric-entry-title{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.add-fabric-btn,.remove-fabric-btn{border:1.5px solid var(--border);background:var(--cream);color:var(--gold);border-radius:100px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.add-fabric-btn{padding:10px 18px}
+.remove-fabric-btn{padding:8px 14px}
+.add-fabric-btn:hover,.remove-fabric-btn:hover{background:rgba(184,151,42,.1);border-color:var(--gold)}
+.fabric-entry{padding:20px;margin-bottom:16px;background:var(--cream);border:1px solid var(--border2);border-radius:var(--r);box-shadow:0 2px 12px rgba(60,40,10,.04)}
+.fabric-entry-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.fabric-entry-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--dark)}
+.fabric-colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px;padding:12px;background:var(--cream2);border-radius:var(--r);min-height:120px;max-height:250px;overflow-y:auto}
+#colorSelector .selected,.fabric-colors .selected{background:rgba(184,151,42,.14);box-shadow:0 0 0 1.5px var(--gold);transform:translateY(-1px)}
 
 /* FOOTER */
 footer{background:var(--dark);padding:60px 5% 32px;text-align:center;border-top:1px solid rgba(184,151,42,.2);}
@@ -226,12 +237,12 @@ footer{background:var(--dark);padding:60px 5% 32px;text-align:center;border-top:
 /* MODAL */
 .modal-overlay{position:fixed;inset:0;z-index:2000;background:rgba(26,20,16,.85);backdrop-filter:blur(16px);display:none;align-items:center;justify-content:center;padding:20px;}
 .modal-overlay.open{display:flex}
-.modal-box{background:var(--white);border:1px solid var(--border);border-radius:28px;max-width:820px;width:100%;overflow:hidden;box-shadow:0 60px 120px rgba(60,40,10,.3);display:grid;grid-template-rows:auto 1fr;gap:20px;max-height:95vh;overflow-y:auto;}
-.modal-img{width:100%;aspect-ratio:820/100;position:relative;overflow:hidden;background:var(--cream2)}
+.modal-box{background:var(--white);border:1px solid var(--border);border-radius:28px;max-width:820px;width:100%;overflow:hidden;box-shadow:0 60px 120px rgba(60,40,10,.3);display:flex;flex-direction:column;max-height:95vh;overflow-y:auto;}
+.modal-img{width:100%;height:clamp(140px,22vw,220px);max-height:240px;position:relative;overflow:hidden;background:var(--cream2);flex:0 0 auto}
 .modal-img img{width:100%;height:100%;object-fit:cover;display:block}
 .modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid var(--border);color:var(--dark);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:10;box-shadow:0 2px 8px rgba(60,40,10,.12);}
 .modal-close:hover{background:var(--cream)}
-.modal-content{padding:24px 40px;margin-top:0}
+.modal-content{padding:28px 40px 40px;margin-top:0}
 .modal-lbl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:600}
 .modal-title{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;color:var(--dark);margin-bottom:14px;}
 .modal-desc{font-size:15px;line-height:1.75;color:var(--muted);margin-bottom:26px;font-weight:300}
@@ -243,9 +254,16 @@ footer{background:var(--dark);padding:60px 5% 32px;text-align:center;border-top:
 .color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:12px;margin-bottom:20px;max-height:300px;overflow-y:auto;padding-right:8px}
 .color-item{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;background:var(--cream2);border-radius:var(--r);transition:transform .2s,box-shadow .2s;cursor:pointer}
 .color-item:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(60,40,10,.12)}
-.color-swatch{width:40px;height:40px;border-radius:50%;border:2px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.15);transition:transform .2s}
+.color-item.selected{background:var(--gold);color:var(--white);box-shadow:0 6px 20px rgba(184,151,42,.4)}
+.color-item.selected .color-label{color:var(--white)}
+.color-swatch{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.15);transition:transform .2s}
 .color-item:hover .color-swatch{transform:scale(1.1)}
+.color-item.selected .color-swatch{transform:scale(1.2);border-color:var(--white);box-shadow:0 4px 12px rgba(184,151,42,.6)}
 .color-label{font-size:11px;font-weight:600;text-align:center;color:var(--dark);line-height:1.3}
+.color-search{grid-column:1/-1;width:100%;padding:11px 14px;background:var(--white);border:1.5px solid var(--border2);border-radius:var(--r);color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none}
+.color-search:focus{border-color:var(--gold)}
+.color-option{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:8px;border-radius:var(--r);transition:all .2s}
+.color-option:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(60,40,10,.12)}
 .use-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
 .use-tag{padding:6px 16px;border-radius:100px;background:var(--cream);border:1px solid var(--border2);font-size:12.5px;font-weight:500;color:var(--text)}
 .modal-enquire{display:inline-flex;align-items:center;gap:8px;padding:14px 34px;border-radius:100px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--white);border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 30px rgba(184,151,42,.4);transition:transform .25s,box-shadow .25s;}
@@ -271,18 +289,23 @@ footer{background:var(--dark);padding:60px 5% 32px;text-align:center;border-top:
   .hero-visual{display:none}
   .about-inner{grid-template-columns:1fr}
   .fabric-grid{grid-template-columns:repeat(2,1fr)}
+  .fc-img{height:240px}
   .af-grid{grid-template-columns:repeat(2,1fr)}
   .contact-grid{grid-template-columns:1fr}
   .modal-specs{grid-template-columns:repeat(2,1fr)}
+  .modal-img{height:190px}
   .nav-links{display:none}
   .hamburger{display:flex}
   .form-row{grid-template-columns:1fr}
 }
 @media(max-width:600px){
   .fabric-grid{grid-template-columns:1fr}
+  .fc-img{height:220px}
   .af-grid{grid-template-columns:repeat(2,1fr)}
   .hero-stats{flex-wrap:wrap;gap:24px}
   .eq-card{padding:24px}
+  .modal-content{padding:24px}
+  .modal-title{font-size:34px}
 }
 .gold-divider{display:flex;align-items:center;gap:16px;margin:0 auto 40px;max-width:300px;opacity:.4;}
 .gold-divider::before,.gold-divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
@@ -548,7 +571,7 @@ footer{background:var(--dark);padding:60px 5% 32px;text-align:center;border-top:
                 <option value="loopknit-raised">Loopknit (Raised / Fleece)</option>
                 <option value="airtex">Airtex / Piqué</option>
                 <option value="interlock">Interlock</option>
-                <option value="lycra-jersey">Lycra Fine / Jersey</option>
+                <option value="lycra-jersey">Lycra Jersey</option>
                 <option value="other">Other (specify in message)</option>
               </select>
             </div>
@@ -567,7 +590,12 @@ footer{background:var(--dark);padding:60px 5% 32px;text-align:center;border-top:
             <label class="fl">Preferred Colours</label>
             <div id="colorSelector" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px;padding:12px;background:var(--cream2);border-radius:var(--r);min-height:120px;max-height:250px;overflow-y:auto;"></div>
           </div>
-          <div class="fg"><label class="fl">Quantity & Other Requirements</label><textarea class="fta" id="f_msg" placeholder="E.g. 500 kg, quantity, special finishes..."></textarea></div>
+          <div class="fg"><label class="fl">Quantity & Other Requirements *</label><textarea class="fta" id="f_msg" placeholder="E.g. 500 kg, quantity, special finishes..."></textarea></div>
+          <div class="fabric-entry-tools">
+            <div class="fabric-entry-title">Additional Fabrics</div>
+            <button class="add-fabric-btn" type="button" onclick="addFabricEntry()">+ Add Another Fabric</button>
+          </div>
+          <div id="additionalFabricEntries"></div>
           <button class="fsub" onclick="submitFabricEnquiry(this)">Submit Fabric Enquiry →</button>
         </div>
       </div>
@@ -630,7 +658,7 @@ const fabrics = [
     id:'jersey', name:'Single Jersey', gsm:'160 – 210 GSM',
     uses:['T-Shirts','Inner Wear','Casual Wear'],
     colors:[{no:1,name:'Mustard'},{no:2,name:'Pt. Blue'},{no:3,name:'Lt Green'},{no:4,name:'Meroon'},{no:5,name:'Lt Purple'},{no:6,name:'Brown'},{no:7,name:'Lt Saffron'},{no:8,name:'Navy'},{no:9,name:'Lt Blue (Green)'},{no:10,name:'Lt Red'},{no:11,name:'Lavendar'},{no:12,name:'Golden Brown'},{no:13,name:'Black'},{no:14,name:'Cream'},{no:15,name:'White'},{no:16,name:'Red'},{no:17,name:'Dusty Rose'},{no:18,name:'Silver'},{no:19,name:'Dark Green'},{no:20,name:'Cidal'},{no:21,name:'Rust'},{no:22,name:'Olive Green'},{no:23,name:'Duffle Beg'},{no:24,name:'Major Brown'},{no:25,name:'Dried Moss'},{no:26,name:'Wild Ginger'},{no:27,name:'Air Blue'},{no:28,name:'Opal Grey'},{no:29,name:'Lt Pink'},{no:30,name:'Off White'},{no:31,name:'Purple'},{no:32,name:'Green Glow'},{no:33,name:'Lilac'},{no:34,name:'Lemon Yellow'},{no:35,name:'Royal Blue'},{no:36,name:'Dusk'},{no:37,name:'Sky Blue'},{no:38,name:'Violet'},{no:39,name:'Beige'},{no:40,name:'Pakistan Green'},{no:41,name:'Lt. Lavander'},{no:42,name:'Steel Grey'},{no:43,name:'Neon Green'},{no:44,name:'Grey Melange'},{no:45,name:'Ch. Melange'},{no:46,name:'Dark Petrol'},{no:47,name:'Flame'},{no:48,name:'Red Meroon'},{no:49,name:'Deep Green'},{no:50,name:'Seaform Blue'},{no:51,name:'Mulberry'},{no:55,name:'Chocolate'},{no:56,name:'Lt. Grey'}],
-    colorHex:['#d4a52a','#2d5a8e','#90c695','#8b4654','#c8a2d0','#6b4226','#f0b366','#1a3a5a','#7ab8d4','#e8a0a8','#b19cd9','#8b6f47','#1a1a1a','#f5ede4','#ffffff','#d32f2f','#d9a5a5','#c0c0c0','#1a5a2a','#4a7c7c','#a0522d','#556b2f','#a0826d','#6b4423','#555d3f','#d2691e','#5f9ea0','#909090','#ffb6c1','#faf0e6','#800080','#39ff14','#c8a2e0','#ffff00','#4169e1','#696969','#87ceeb','#8b00ff','#f5f5dc','#2d5016','#b19cd9','#708090','#39ff14','#a9a9a9','#a9a9a9','#2d6b4f','#ff6347','#8b1a1a','#004d4d','#5d3a9b','#333333','#d2b48c'],
+    colorHex:['#d4a52a','#2d5a8e','#90c695','#8b4654','#c8a2d0','#6b4226','#f0b366','#1a3a5a','#7ab8d4','#e8a0a8','#b19cd9','#8b6f47','#1a1a1a','#f5ede4','#ffffff','#d32f2f','#d9a5a5','#c0c0c0','#1a5a2a','#4a7c7c','#a0522d','#556b2f','#a0826d','#6b4423','#555d3f','#d2691e','#5f9ea0','#909090','#ffb6c1','#faf0e6','#800080','#39ff14','#c8a2e0','#ffff00','#4169e1','#696969','#87ceeb','#8b00ff','#f5f5dc','#2d5016','#b19cd9','#708090','#39ff14','#a9a9a9','#a9a9a9','#2d6b4f','#ff6347','#8b1a1a','#004d4d','#5d3a9b','#333333','#d2b48c','#8b7355','#c0a080'],
     material:'100% Cotton (Biowash)', finish:'Soft Flow / Biowash',
     desc:'Single jersey is the most versatile knit fabric — lightweight, soft, and breathable. Smooth face ideal for printed and plain T-shirts. Available in bio-wash soft flow finish for superior hand feel.',
     img: IMG_SJ
@@ -639,7 +667,7 @@ const fabrics = [
     id:'loopknit-unraised', name:'Loopknit (Unraised)', gsm:'240–260 GSM',
     uses:['Hoodies','Sweatshirts','Casual Wear'],
     colors:[{no:1,name:'Mustard'},{no:2,name:'Petrol Blue'},{no:3,name:'Moss Green'},{no:4,name:'Red'},{no:5,name:'Meroon'},{no:6,name:'Lt Grey'},{no:7,name:'Navy'},{no:8,name:'Blue Surf'},{no:9,name:'St. Blue'},{no:10,name:'Olive Green'},{no:11,name:'White'},{no:12,name:'Dk Musturd'},{no:13,name:'Black'},{no:14,name:'Plum'},{no:15,name:'Ap. Green'},{no:16,name:'Ch. Melange'},{no:17,name:'Lt. Orange'},{no:18,name:'G. Melange'},{no:19,name:'Brick'},{no:20,name:'Lt. Purple'},{no:21,name:'Bot. Green'},{no:22,name:'Lt. Brown'},{no:23,name:'Aqua Green'},{no:24,name:'Caramel'},{no:25,name:'Denim Grey'},{no:26,name:'Cement Grey'},{no:27,name:'Cherry'},{no:28,name:'Steel Grey'},{no:29,name:'Nilac'},{no:30,name:'D. Green'},{no:31,name:'Lt Pink'},{no:32,name:'Burgandy'},{no:33,name:'Dark Orange'},{no:34,name:'Purple'},{no:35,name:'Odessey Grey'},{no:36,name:'Lavender'},{no:37,name:'Sea Green'},{no:38,name:'Dark Meroon'},{no:39,name:'Green Yellow'},{no:40,name:'Grape Wine'},{no:41,name:'Dark Dusk'},{no:42,name:'Ocean Blue'},{no:43,name:'Jet Set Green'},{no:44,name:'Dark Lavender'},{no:45,name:'Teel Blue'},{no:46,name:'Green Glow'},{no:47,name:'Cream'},{no:48,name:'Rayal Navy'},{no:49,name:'Camel Brown'},{no:50,name:'Blue Moon'},{no:51,name:'Brown'},{no:52,name:'Sky Blue'},{no:53,name:'Vista Blue'},{no:54,name:'Off White'},{no:55,name:'Denim Blue'},{no:56,name:'Deep Green'},{no:57,name:'Winter Green'},{no:58,name:'Royal Blue'},{no:59,name:'Baby Pink'},{no:60,name:'Violet'},{no:61,name:'Air Blue'},{no:62,name:'Orange'},{no:63,name:'Beige'},{no:64,name:'Dark Grey'},{no:65,name:'Pine Green'},{no:66,name:'Liver'},{no:67,name:'Sand Stone'},{no:68,name:'Royal Meroon'},{no:69,name:'Opal Grey'},{no:70,name:'Lt. Olive'},{no:71,name:'Royal Purple'},{no:72,name:'Lt. Blue'},{no:73,name:'Skin'},{no:74,name:'Pak. Green'},{no:75,name:'Neon Green'},{no:76,name:'Yale'},{no:77,name:'Ash Brown'},{no:78,name:'Leaf Green'},{no:79,name:'Medium Grey'},{no:80,name:'Me. Lavender'},{no:81,name:'Army'},{no:82,name:'Terra Cotta'},{no:83,name:'Mint'},{no:84,name:'Antique Bross'},{no:85,name:'H.M. Grey'},{no:86,name:'Chocolate'},{no:87,name:'Mango Yellow'},{no:88,name:'Flo. Orange'},{no:89,name:'Flo. Green'},{no:90,name:'Flame'},{no:91,name:'Grey Purple'},{no:92,name:'Water Z'},{no:93,name:'Lemon Yellow'},{no:94,name:'Mehandhi'},{no:95,name:'Canary Yellow'},{no:96,name:'John Pink'},{no:97,name:'Tomato Red'},{no:98,name:'Turkoise Blue'},{no:99,name:'Khakki'},{no:100,name:'Fossil Grey'},{no:101,name:'Military'},{no:102,name:'Seafoam Green'}],
-    colorHex:['#d4a52a','#2d5a8e','#556b2f','#d32f2f','#8b1a1a','#d3d3d3','#001a4d','#0099cc','#0052cc','#556b2f','#ffffff','#b8860b','#1a1a1a','#4a0080','#2d5a2d','#a9a9a9','#ffb366','#a9a9a9','#8b4513','#e6b3ff','#004d4d','#a0826d','#00e6b8','#c8956a','#4a5a7a','#a0a0a0','#dc143c','#708090','#6b5b95','#004d33','#ffb6c1','#800020','#ff8c00','#800080','#6b7280','#e6d7ff','#2e8b57','#8b0000','#9acd32','#722f37','#4a4a5a','#006666','#2d6b4f','#003d33','#7d6b7d','#0099cc','#39ff14','#fff8dc','#001a4d','#6b4423','#0066cc','#6b4423','#87ceeb','#004d7a','#f5f5f5','#00008b','#1a5a5a','#2d5a4d','#708090','#808080','#3d5a3d','#4d4d2d','#800000','#8b4513','#a9a9a9','#556b2f','#4a0080','#add8e6','#ffc0cb','#00cc99','#39ff14','#00008b','#8b4513','#808000','#228b22','#6b8080','#b19cd9','#008000','#ff6347','#ffa500','#ffb3ba','#ccccff','#ffffcc','#ffccff','#ffcccc','#ffd9cc','#cc99ff','#99ff99','#ccffcc','#99ffff','#ffccff','#ffff99','#ccffcc','#ffccff','#ffcccc','#ccffff','#cc99ff'],
+    colorHex:['#d4a52a','#2d5a8e','#556b2f','#d32f2f','#8b1a1a','#d3d3d3','#001a4d','#0099cc','#0052cc','#556b2f','#ffffff','#b8860b','#1a1a1a','#4a0080','#2d5a2d','#a9a9a9','#ffb366','#a9a9a9','#8b4513','#e6b3ff','#004d4d','#a0826d','#00e6b8','#c8956a','#4a5a7a','#a0a0a0','#dc143c','#708090','#6b5b95','#004d33','#ffb6c1','#800020','#ff8c00','#800080','#6b7280','#e6d7ff','#2e8b57','#8b0000','#9acd32','#722f37','#4a4a5a','#006666','#2d6b4f','#003d33','#7d6b7d','#0099cc','#39ff14','#fff8dc','#001a4d','#6b4423','#0066cc','#6b4423','#87ceeb','#004d7a','#f5f5f5','#00008b','#1a5a5a','#2d5a4d','#708090','#808080','#3d5a3d','#4d4d2d','#800000','#8b4513','#a9a9a9','#556b2f','#4a0080','#add8e6','#ffc0cb','#00cc99','#39ff14','#00008b','#8b4513','#808000','#228b22','#6b8080','#b19cd9','#008000','#ff6347','#ffa500','#ffb3ba','#ccccff','#ffffcc','#ffccff','#ffcccc','#ffd9cc','#cc99ff','#99ff99','#ccffcc','#99ffff','#ffccff','#ffff99','#ccffcc','#ffccff','#ffcccc','#ccffff','#cc99ff','#ff99cc','#ff9999','#99ff99','#99ffcc','#9999ff','#ffff99'],
     material:'100% Cotton', finish:'Soft Flow / Brushed',
     desc:'Loop-knit fabric features a looped pile on the inner surface for exceptional warmth and softness. Available in unraised (240-260 GSM) with premium comfort.',
     img: IMG_LK
@@ -681,12 +709,12 @@ const fabrics = [
     img: IMG_IL
   },
   {
-    id:'lycra', name:'Lycra Fine', gsm:'160 – 220 GSM',
+    id:'lycra', name:'Lycra Jersey', gsm:'180 GSM',
     uses:['Leggings','Stretch Wear','Yoga Wear','Activewear'],
-    colors:['pink','blue','green','brown','black','gold'],
-    colorHex:['#b5276a','#2d5a8e','#1a7a4a','#6b4226','#1a1a1a','#b8972a'],
+    colors:[{no:1,name:'Musturd'},{no:2,name:'Vio Indigo'},{no:3,name:'Med Skin'},{no:4,name:'Fushiyo'},{no:5,name:'Majantha'},{no:6,name:'Lt Pink'},{no:7,name:'R Meroon'},{no:8,name:'Lt Yellow'},{no:9,name:'Man Yellow'},{no:10,name:'Black'},{no:11,name:'White'},{no:12,name:'Fla Orange'},{no:13,name:'Tur Blue'},{no:14,name:'Creame'},{no:15,name:'Meh Green'},{no:16,name:'Lt Purple'},{no:17,name:'Plum'},{no:18,name:'Navy'},{no:19,name:'Aquva Blue'},{no:20,name:'Par Green'},{no:21,name:'Dk Coral'},{no:22,name:'Beige'},{no:23,name:'Meroon'},{no:24,name:'Crown Blue'},{no:25,name:'Bot Green'},{no:26,name:'Lt Grey'},{no:27,name:'Cof Brown'},{no:28,name:'Crys Pink'},{no:29,name:'Steel Grey'},{no:30,name:'Pet Blue'},{no:31,name:'Ice Blue'},{no:32,name:'Peaco Green'},{no:33,name:'Dark Skin'},{no:34,name:'Pak Green'},{no:35,name:'Dusk'},{no:36,name:'Lt Skin'},{no:37,name:'Rust'},{no:38,name:'Le. Yellow'},{no:39,name:'Ramar Green'},{no:40,name:'Red'},{no:41,name:'Fest Violet'},{no:42,name:'Brown'},{no:43,name:'Royal Navy'},{no:44,name:'Forest Green'},{no:45,name:'Baby Pink'},{no:46,name:'Grey Melange'},{no:47,name:'White Melange'},{no:48,name:'Charcoal Melange'},{no:49,name:'Royal Blue'},{no:50,name:'Denim Grey'},{no:51,name:'Olive'},{no:52,name:'Neon Green'},{no:53,name:'Caramel'},{no:54,name:'Jac. Yellow'},{no:55,name:'Burgandy'},{no:56,name:'Lavender'},{no:57,name:'Bri Green'},{no:58,name:'Ink Blue'},{no:59,name:'Fanto Orange'},{no:60,name:'Deep Forest'},{no:61,name:'Dark Grey'},{no:62,name:'Reliance Green'},{no:63,name:'Opal Grey'},{no:64,name:'Airforce Blue'},{no:65,name:'Honey Brown'},{no:66,name:'Rose Pink'}],
+    colorHex:['#b8860b','#4b0082','#d8a48f','#ff1493','#c71585','#ffb6c1','#7b1113','#fff176','#ffd54f','#1a1a1a','#ffffff','#ff6f00','#30d5c8','#fff8dc','#4c7c34','#c8a2c8','#4a0080','#001a4d','#7fffd4','#2f7d32','#c75b49','#f5f5dc','#8b1a1a','#2948a8','#004d33','#d3d3d3','#6f4e37','#ff9ebb','#708090','#2d5a8e','#cfefff','#2e8b57','#c68642','#014421','#696969','#f1c6a8','#a0522d','#ffff99','#3a7d44','#d32f2f','#7f00ff','#6b4226','#001f54','#014421','#ffb6c1','#a9a9a9','#d6d6d6','#4a4a4a','#4169e1','#4a5a7a','#556b2f','#39ff14','#c8956a','#ffcc33','#800020','#b19cd9','#00a86b','#001f7a','#ff7f27','#013220','#4f4f4f','#0b8f49','#909090','#5d8aa8','#a0522d','#ff66a3'],
     material:'Cotton + Lycra / Elastane', finish:'Soft Fine',
-    desc:'Lycra Fine blends cotton with elastane for four-way stretch with comfort and shape retention. Smooth, premium surface for leggings and fitted activewear.',
+    desc:'Lycra Jersey blends cotton with elastane for four-way stretch with comfort and shape retention. Smooth, premium surface for leggings and fitted activewear.',
     img: IMG_LY
   }
 ];
@@ -717,7 +745,6 @@ function renderFabricGrid(filter=null) {
         <div class="fc-gsm-tag">${f.gsm}</div>
       </div>
       <div class="fc-body">
-        <div class="fc-color-dots">${f.colorHex.map((c,ci)=>`<div class="fc-dot" style="background:${c}" title="${f.colors[ci]}"></div>`).join('')}</div>
         <div class="fc-title">${f.name}</div>
         <div class="fc-uses">${f.uses.join(' · ')}</div>
         <div class="fc-desc">${f.desc.slice(0,110)}...</div>
@@ -748,10 +775,29 @@ function filterColor(color, el) {
   el.classList.add('active');
   renderFabricGrid(color);
 }
-function resetFilter() {
-  activeColor = null;
-  document.querySelectorAll('.cf-swatch').forEach(s => s.classList.remove('active'));
-  renderFabricGrid();
+function isLightColor(hex) {
+  // Convert hex to RGB
+  const r = parseInt(hex.slice(1,3), 16);
+  const g = parseInt(hex.slice(3,5), 16);
+  const b = parseInt(hex.slice(5,7), 16);
+  // Calculate brightness (YIQ formula)
+  const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+  return brightness > 200; // Consider light if brightness > 200
+}
+
+function selectColor(element, index) {
+  const grid = document.getElementById('colorGrid');
+  if (!grid) return;
+  
+  // Remove selection from all items
+  grid.querySelectorAll('.color-item').forEach(item => {
+    item.classList.remove('selected');
+    item.setAttribute('data-selected', 'false');
+  });
+  
+  // Add selection to clicked item
+  element.classList.add('selected');
+  element.setAttribute('data-selected', 'true');
 }
 
 function openModal(id) {
@@ -761,9 +807,9 @@ function openModal(id) {
     <button class="modal-close" onclick="closeModal()">✕</button>
     <img src="${f.img}" alt="${f.name}" style="width:100%;height:100%;object-fit:cover;display:block">`;
   
-  const colorGrid = Array.isArray(f.colors) && f.colors.length > 0 && typeof f.colors[0] === 'object'
-    ? `<div style="margin-bottom:20px"><h4 style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:600">Available Colours</h4><div class="color-grid">${f.colors.map((c,i)=>`<div class="color-item" title="${c.no} - ${c.name}"><div class="color-swatch" style="background:${f.colorHex[i]}"></div><div class="color-label">${c.no}<br>${c.name}</div></div>`).join('')}</div></div>`
-    : `<div style="display:flex;gap:8px;margin-bottom:20px">${f.colorHex.map(c=>`<div style="width:20px;height:20px;border-radius:50%;background:${c};box-shadow:0 2px 8px rgba(0,0,0,.2)"></div>`).join('')}</div>`;
+  const colorGrid = Array.isArray(f.colors) && f.colors.length > 0
+    ? `<div style="margin-bottom:20px"><h4 style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:600">Available Colours</h4><div class="color-grid" id="colorGrid"><input class="color-search" type="text" placeholder="Search colours..." oninput="filterColorItems(this)">${f.colors.map((c,i)=>{ const detail = colorDetail(c, i); const hex = f.colorHex[i] || '#ddd'; return `<div class="color-item" title="${detail.title}" data-color="${detail.title}" onclick="selectColor(this, ${i})" data-selected="false"><div class="color-swatch" style="background:${hex}; ${isLightColor(hex) ? 'border: 2px solid #ccc;' : ''}"></div><div class="color-label"><strong>${detail.no}</strong><br>${detail.name}</div></div>`; }).join('')}</div></div>`
+    : '';
   
   document.getElementById('modalContent').innerHTML = `
     <div class="modal-lbl">${f.material}</div>
@@ -825,81 +871,203 @@ const gsmMap = {
   'other': []
 };
 
-function updateGSMOptions() {
-  const fabricType = document.getElementById('f_fabric').value;
-  const gsmDropdown = document.getElementById('f_gsm');
+const fabricTypeLabels = {
+  'single-jersey': 'Single Jersey',
+  'loopknit-unraised': 'Loopknit (Unraised)',
+  'loopknit-raised': 'Loopknit (Raised / Fleece)',
+  'airtex': 'Airtex / Pique',
+  'interlock': 'Interlock',
+  'lycra-jersey': 'Lycra Jersey',
+  'other': 'Other'
+};
+
+let fabricEntryCount = 0;
+
+function fabricOptionsMarkup() {
+  return `
+    <option value="">Select fabric...</option>
+    <option value="single-jersey">Single Jersey</option>
+    <option value="loopknit-unraised">Loopknit (Unraised)</option>
+    <option value="loopknit-raised">Loopknit (Raised / Fleece)</option>
+    <option value="airtex">Airtex / Pique</option>
+    <option value="interlock">Interlock</option>
+    <option value="lycra-jersey">Lycra Jersey</option>
+    <option value="other">Other (specify in notes)</option>`;
+}
+
+function getFabricForSelection(fabricType, gsm='') {
+  if (fabricType === 'single-jersey') return fabrics.find(f => f.id === 'jersey');
+  if (fabricType === 'loopknit-unraised' || fabricType === 'loopknit-raised') return fabrics.find(f => f.id === 'loopknit-unraised');
+  if (fabricType === 'airtex') {
+    if (String(gsm).includes('240')) return fabrics.find(f => f.id === 'airtex-240');
+    if (String(gsm).includes('280')) return fabrics.find(f => f.id === 'airtex-280');
+    return fabrics.find(f => f.id === 'airtex-220');
+  }
+  if (fabricType === 'interlock') return fabrics.find(f => f.id === 'interlock');
+  if (fabricType === 'lycra-jersey') return fabrics.find(f => f.id === 'lycra');
+  return null;
+}
+
+function populateGSMSelect(select, fabricType) {
   const relevantGSMs = gsmMap[fabricType] || [];
-  
-  gsmDropdown.innerHTML = '<option value="">Select GSM...</option>';
-  
+  select.innerHTML = '<option value="">Select GSM...</option>';
   if (relevantGSMs.length > 0) {
     relevantGSMs.forEach(gsm => {
       const option = document.createElement('option');
       option.value = gsm;
       option.textContent = gsm + ' GSM';
-      gsmDropdown.appendChild(option);
+      select.appendChild(option);
     });
   } else {
     const option = document.createElement('option');
     option.value = 'custom';
     option.textContent = 'Custom / Multiple';
-    gsmDropdown.appendChild(option);
+    select.appendChild(option);
   }
-  
-  gsmDropdown.value = '';
+  select.value = '';
+}
+
+function renderFabricColorOptions(container, fabricType, gsm='') {
+  if (!fabricType) {
+    container.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:12px;text-align:center;padding:20px">Select a fabric type first</p>';
+    return;
+  }
+
+  const selectedFabric = getFabricForSelection(fabricType, gsm);
+  if (!selectedFabric || !selectedFabric.colors || selectedFabric.colors.length === 0) {
+    container.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:12px;text-align:center;padding:20px">No colours available</p>';
+    return;
+  }
+
+  container.innerHTML = `<input class="color-search" type="text" placeholder="Search colours..." oninput="filterColorItems(this)">` + selectedFabric.colors.map((c, i) => {
+    const detail = colorDetail(c, i);
+    const swatch = selectedFabric.colorHex[i] || '#ddd';
+    return `
+      <div class="color-option" onclick="this.classList.toggle('selected')" title="${detail.title}" data-color="${detail.title}">
+        <div style="width:36px;height:36px;border-radius:50%;background:${swatch};border:2px solid var(--border);box-shadow:0 2px 6px rgba(0,0,0,.1);"></div>
+        <span style="font-size:10px;font-weight:600;text-align:center;line-height:1.2;color:var(--dark)"><strong>${detail.no}</strong><br>${detail.name}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+function updateGSMOptions() {
+  const fabricType = document.getElementById('f_fabric').value;
+  const gsmDropdown = document.getElementById('f_gsm');
+  populateGSMSelect(gsmDropdown, fabricType);
 }
 
 function updateFabricColors() {
   const fabricType = document.getElementById('f_fabric').value;
+  const gsm = document.getElementById('f_gsm').value;
   const colorSelector = document.getElementById('colorSelector');
-  
-  if (!fabricType) {
-    colorSelector.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:12px;text-align:center;padding:20px">Select a fabric type first</p>';
-    return;
-  }
-  
-  let selectedFabric = null;
-  
-  // Get the fabric object based on selected type and GSM
-  if (fabricType === 'single-jersey') {
-    selectedFabric = fabrics.find(f => f.id === 'jersey');
-  } else if (fabricType === 'loopknit-unraised') {
-    selectedFabric = fabrics.find(f => f.id === 'loopknit-unraised');
-  } else if (fabricType === 'loopknit-raised') {
-    selectedFabric = fabrics.find(f => f.id === 'loopknit-unraised');
-  } else if (fabricType === 'airtex') {
-    const gsm = document.getElementById('f_gsm').value;
-    if (gsm.includes('220')) selectedFabric = fabrics.find(f => f.id === 'airtex-220');
-    else if (gsm.includes('240')) selectedFabric = fabrics.find(f => f.id === 'airtex-240');
-    else if (gsm.includes('280')) selectedFabric = fabrics.find(f => f.id === 'airtex-280');
-    if (!selectedFabric) selectedFabric = fabrics.find(f => f.id === 'airtex-220');
-  } else if (fabricType === 'interlock' || fabricType === 'lycra-jersey') {
-    selectedFabric = fabrics.find(f => f.id === fabricType === 'interlock' ? 'interlock' : 'lycra');
-  }
-  
-  if (!selectedFabric) {
-    colorSelector.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:12px;text-align:center;padding:20px">No colours available</p>';
-    return;
-  }
-  
-  const colors = selectedFabric.colors;
-  const colorHexes = selectedFabric.colorHex;
-  
-  if (!colors || colors.length === 0) {
-    colorSelector.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:12px;text-align:center;padding:20px">No colours available for this selection</p>';
-    return;
-  }
-  
-  colorSelector.innerHTML = colors.map((c, i) => {
-    const colorLabel = typeof c === 'object' ? `${c.no}<br>${c.name}` : c;
-    const title = typeof c === 'object' ? `${c.no} - ${c.name}` : c;
-    return `
-      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:8px;border-radius:var(--r);transition:all .2s;" onclick="this.classList.toggle('selected')" title="${title}">
-        <div style="width:36px;height:36px;border-radius:50%;background:${colorHexes[i]};border:2px solid var(--border);box-shadow:0 2px 6px rgba(0,0,0,.1);"></div>
-        <span style="font-size:10px;font-weight:600;text-align:center;line-height:1.2;color:var(--dark)">${colorLabel}</span>
+  renderFabricColorOptions(colorSelector, fabricType, gsm);
+}
+
+function colorDetail(c, index) {
+  const no = typeof c === 'object' ? c.no : index + 1;
+  const name = typeof c === 'object' ? c.name : c;
+  return { no, name, title: `Shade ${no} - ${name}` };
+}
+
+function filterColorItems(input) {
+  const q = input.value.trim().toLowerCase();
+  const root = input.parentElement;
+  root.querySelectorAll('.color-option,.color-item').forEach(item => {
+    const haystack = (item.dataset.color || item.getAttribute('title') || item.textContent).toLowerCase();
+    item.style.display = haystack.includes(q) ? '' : 'none';
+  });
+}
+
+function addFabricEntry() {
+  fabricEntryCount += 1;
+  const id = fabricEntryCount;
+  const wrapper = document.getElementById('additionalFabricEntries');
+  const entry = document.createElement('div');
+  entry.className = 'fabric-entry';
+  entry.dataset.fabricEntry = id;
+  entry.innerHTML = `
+    <div class="fabric-entry-head">
+      <div class="fabric-entry-name">Fabric ${id + 1}</div>
+      <button class="remove-fabric-btn" type="button" onclick="removeFabricEntry(${id})">Remove</button>
+    </div>
+    <div class="fg form-row">
+      <div>
+        <label class="fl">Fabric Type *</label>
+        <select class="fsel extra-fabric" onchange="updateExtraGSMOptions(${id});updateExtraFabricColors(${id})">${fabricOptionsMarkup()}</select>
       </div>
-    `;
-  }).join('');
+      <div>
+        <label class="fl">GSM Needed</label>
+        <select class="fsel extra-gsm" onchange="updateExtraFabricColors(${id})"><option value="">Select GSM...</option></select>
+      </div>
+    </div>
+    <div class="fg">
+      <label class="fl">Preferred Colours *</label>
+      <div class="fabric-colors extra-colors"></div>
+    </div>
+    <div class="fg form-row">
+      <div><label class="fl">Quantity *</label><input class="fi extra-quantity" type="text" placeholder="E.g. 500 kg"></div>
+      <div><label class="fl">Notes</label><input class="fi extra-notes" type="text" placeholder="Finish, usage, deadline..."></div>
+    </div>`;
+  wrapper.appendChild(entry);
+  renderFabricColorOptions(entry.querySelector('.extra-colors'), '', '');
+}
+
+function removeFabricEntry(id) {
+  const entry = document.querySelector(`[data-fabric-entry="${id}"]`);
+  if (entry) entry.remove();
+}
+
+function updateExtraGSMOptions(id) {
+  const entry = document.querySelector(`[data-fabric-entry="${id}"]`);
+  if (!entry) return;
+  populateGSMSelect(entry.querySelector('.extra-gsm'), entry.querySelector('.extra-fabric').value);
+}
+
+function updateExtraFabricColors(id) {
+  const entry = document.querySelector(`[data-fabric-entry="${id}"]`);
+  if (!entry) return;
+  renderFabricColorOptions(
+    entry.querySelector('.extra-colors'),
+    entry.querySelector('.extra-fabric').value,
+    entry.querySelector('.extra-gsm').value
+  );
+}
+
+function selectedColorNames(container) {
+  return Array.from(container.querySelectorAll('.selected'))
+    .map(el => el.dataset.color || el.getAttribute('title') || el.textContent.trim().replace(/\s+/g, ' '))
+    .filter(Boolean);
+}
+
+function validateFabricLine(line, index) {
+  if (!line.fabric) return `Please select Fabric Type for fabric ${index}.`;
+  if (!line.gsm && line.fabric !== 'other') return `Please select GSM for fabric ${index}.`;
+  if (line.colors.length === 0 && line.fabric !== 'other') return `Please select at least one colour for fabric ${index}.`;
+  if (!line.quantity) return `Please enter Quantity for fabric ${index}.`;
+  return '';
+}
+
+function collectFabricLines() {
+  const lines = [{
+    fabric: document.getElementById('f_fabric').value,
+    gsm: document.getElementById('f_gsm').value,
+    colors: selectedColorNames(document.getElementById('colorSelector')),
+    quantity: document.getElementById('f_msg').value.trim(),
+    notes: ''
+  }];
+
+  document.querySelectorAll('[data-fabric-entry]').forEach(entry => {
+    lines.push({
+      fabric: entry.querySelector('.extra-fabric').value,
+      gsm: entry.querySelector('.extra-gsm').value,
+      colors: selectedColorNames(entry.querySelector('.extra-colors')),
+      quantity: entry.querySelector('.extra-quantity').value.trim(),
+      notes: entry.querySelector('.extra-notes').value.trim()
+    });
+  });
+
+  return lines;
 }
 
 function sendToWhatsApp(msg) {
@@ -911,17 +1079,28 @@ function submitFabricEnquiry(btn) {
   const name = document.getElementById('f_name').value.trim();
   const phone = document.getElementById('f_phone').value.trim();
   const email = document.getElementById('f_email').value.trim();
-  const fabric = document.getElementById('f_fabric').value;
-  const gsm = document.getElementById('f_gsm').value;
-  const msg = document.getElementById('f_msg').value.trim();
   if (!name || !phone) { alert('Please fill in Name and Phone.'); return; }
+
+  const fabricLines = collectFabricLines();
+  for (let i = 0; i < fabricLines.length; i++) {
+    const error = validateFabricLine(fabricLines[i], i + 1);
+    if (error) { alert(error); return; }
+  }
+
+  const fabricDetails = fabricLines.map((line, i) => {
+    const label = fabricTypeLabels[line.fabric] || line.fabric;
+    return `*Fabric ${i + 1}:* ${label}\n` +
+      (line.gsm ? `GSM: ${line.gsm}${line.gsm === 'custom' ? '' : ' GSM'}\n` : '') +
+      (line.colors.length ? `Colours: ${line.colors.join(', ')}\n` : '') +
+      `Quantity: ${line.quantity}\n` +
+      (line.notes ? `Notes: ${line.notes}\n` : '');
+  }).join('\n');
+
   const waMsg = `*SBC Fabric Enquiry*\n\n` +
     `*Name:* ${name}\n` +
     `*Phone:* ${phone}\n` +
     (email ? `*Email:* ${email}\n` : '') +
-    (fabric ? `*Fabric:* ${fabric}\n` : '') +
-    (gsm ? `*GSM:* ${gsm}\n` : '') +
-    (msg ? `*Requirements:* ${msg}` : '');
+    `\n${fabricDetails}`;
   sendToWhatsApp(waMsg);
   btn.textContent = '✓ Opening WhatsApp...';
   btn.style.background = 'linear-gradient(135deg,#1a7a4a,#2aaa6a)';

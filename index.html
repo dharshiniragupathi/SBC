@@ -216,7 +216,7 @@ section{position:relative;z-index:1}
 .fabric-entry{padding:20px;margin-bottom:16px;background:var(--cream);border:1px solid var(--border2);border-radius:var(--r);box-shadow:0 2px 12px rgba(60,40,10,.04)}
 .fabric-entry-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 .fabric-entry-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--dark)}
-.fabric-colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px;padding:12px;background:var(--cream2);border-radius:var(--r);min-height:120px;max-height:250px;overflow-y:auto}
+.fabric-colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;padding:12px;background:var(--cream2);border-radius:var(--r);min-height:120px;max-height:250px;overflow-y:auto}
 #colorSelector .selected,.fabric-colors .selected{background:rgba(184,151,42,.14);box-shadow:0 0 0 1.5px var(--gold);transform:translateY(-1px)}
 
 /* FOOTER */
@@ -251,7 +251,7 @@ footer{background:var(--dark);padding:60px 5% 32px;text-align:center;border-top:
 .spec-l{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:500}
 .spec-v{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
 .modal-uses h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:600}
-.color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:12px;margin-bottom:20px;max-height:300px;overflow-y:auto;padding-right:8px}
+.color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin-bottom:20px;max-height:300px;overflow-y:auto;padding-right:8px}
 .color-item{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;background:var(--cream2);border-radius:var(--r);transition:transform .2s,box-shadow .2s;cursor:pointer}
 .color-item:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(60,40,10,.12)}
 .color-item.selected{background:var(--gold);color:var(--white);box-shadow:0 6px 20px rgba(184,151,42,.4)}
@@ -264,6 +264,9 @@ footer{background:var(--dark);padding:60px 5% 32px;text-align:center;border-top:
 .color-search:focus{border-color:var(--gold)}
 .color-option{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:8px;border-radius:var(--r);transition:all .2s}
 .color-option:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(60,40,10,.12)}
+.color-option .color-swatch{width:32px;height:32px}
+.color-option .color-label{font-size:10px}
+.modal-gsm-select{width:100%;max-width:220px;margin:0 0 16px;padding:10px 14px;background:var(--cream);border:1.5px solid var(--border2);border-radius:var(--r);color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none}
 .use-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
 .use-tag{padding:6px 16px;border-radius:100px;background:var(--cream);border:1px solid var(--border2);font-size:12.5px;font-weight:500;color:var(--text)}
 .modal-enquire{display:inline-flex;align-items:center;gap:8px;padding:14px 34px;border-radius:100px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--white);border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 30px rgba(184,151,42,.4);transition:transform .25s,box-shadow .25s;}
@@ -486,7 +489,7 @@ footer{background:var(--dark);padding:60px 5% 32px;text-align:center;border-top:
         </div>
         <div class="ci phone-item" onclick="copyPhone('9787038883')" title="Click to copy number">
           <div class="ci-icon">📱</div>
-          <div><div class="ci-lbl">Alternate Number</div><div class="ci-val">+91 97870 38883</div></div>
+          <div><div class="ci-lbl">Alternate Number</div><div class="ci-val">+91 97870 38883 , +91 90420 67901</div></div>
           <div class="phone-dial-icon" title="Copy number">📋</div>
         </div>
         <div class="ci">
@@ -588,7 +591,7 @@ footer{background:var(--dark);padding:60px 5% 32px;text-align:center;border-top:
           </div>
           <div class="fg">
             <label class="fl">Preferred Colours</label>
-            <div id="colorSelector" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px;padding:12px;background:var(--cream2);border-radius:var(--r);min-height:120px;max-height:250px;overflow-y:auto;"></div>
+            <div id="colorSelector" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;padding:12px;background:var(--cream2);border-radius:var(--r);min-height:120px;max-height:250px;overflow-y:auto;"></div>
           </div>
           <div class="fg"><label class="fl">Quantity & Other Requirements *</label><textarea class="fta" id="f_msg" placeholder="E.g. 500 kg, quantity, special finishes..."></textarea></div>
           <div class="fabric-entry-tools">
@@ -677,6 +680,15 @@ const fabrics = [
     img: IMG_LK
   },
   {
+    id:'loopknit-raised', name:'Loopknit (Raised / Fleece)', gsm:'300–330 GSM',
+    uses:['Hoodies','Sweatshirts','Winter Wear'],
+    colors:[],
+    colorHex:[],
+    material:'100% Cotton', finish:'Raised / Brushed',
+    desc:'Loopknit raised fleece has a brushed inner surface for extra warmth and a fuller winter-weight hand feel. Available in 300 and 330 GSM.',
+    img: IMG_LK
+  },
+  {
     id:'airtex-220', name:'Airtex / Piqué', gsm:'220 GSM',
     uses:['Polo T-Shirts','Sports Wear','Casual Tops'],
     colors:[{no:1,name:'Mustard'},{no:2,name:'Pt. Blue'},{no:3,name:'Green Glow'},{no:4,name:'Red'},{no:5,name:'Navy'},{no:6,name:'Ocean Blue'},{no:7,name:'Meroon'},{no:8,name:'Le. Yellow'},{no:9,name:'Lt Orange'},{no:10,name:'Brick'},{no:11,name:'St. Blue'},{no:12,name:'Mint Green'},{no:13,name:'Black'},{no:14,name:'Plum'},{no:15,name:'White'},{no:16,name:'C. Melange'},{no:17,name:'G. Melange'},{no:18,name:'Royal Blue'},{no:19,name:'Khakki'}],
@@ -723,6 +735,77 @@ const fabrics = [
   }
 ];
 
+const COLOR_HEX_BY_NAME = {
+  'mango yellow':'#f6b325','mustard':'#b8860b','dk mustard':'#8f6a08','d. mustard':'#8f6a08','le. yellow':'#fff176','le yellow':'#fff176','lemon yellow':'#fff36d','saffron':'#f4a000','orange':'#f47a20','dark orange':'#c85b12','lt. orange':'#ffb066','lt orange':'#ffb066','red':'#c92f2f','brick':'#8b4513','maroon':'#7f1d1d','meroon':'#7f1d1d','red meroon':'#8b1a1a','grapewine':'#722f37','grape wine':'#722f37','wine':'#6f1d33','plum':'#4a204f','purple':'#6f35a5','dark purple':'#4a1f76','lite purple':'#c7a4dc','lt purple':'#c7a4dc','lavender':'#b8a0d8','lavendor':'#b8a0d8',
+  'navy':'#001f4d','royal blue':'#3156b7','royal premium':'#2448a8','pt. blue':'#2d5a8e','st. blue':'#2456a6','blue surff':'#0099cc','blue surf':'#0099cc','ocean blue':'#006f8f','ice blue':'#cfefff','airforce blue':'#5d8aa8','mid blue':'#3477b8','blue moon':'#8eb9d8','steel grey':'#708090','steel gray':'#708090','nilack':'#52609a','nilac':'#6b5b95','cidal':'#4a7c7c',
+  'green glow':'#39ff14','g. glow':'#39ff14','jade lime':'#7bbf4f','aqua green':'#00bfa5','olive':'#556b2f','olive green':'#556b2f','dark olive':'#3d4a25','mint green':'#98d8a8','mint':'#98d8a8','ramar green':'#3a7d44','moss green':'#556b2f','a. green':'#2d7a3f','ap. green':'#2d7a3f','apple butter':'#8a6f31','denim green':'#3a7d68','pak. green':'#014421','pakistan green':'#014421','bottle green':'#004d33','t top green':'#1b6f49','bright green':'#22b14c','winter green':'#2d5a4d','pista':'#b9d88a','army':'#4b5320','cream':'#fff8dc','white':'#ffffff','half white':'#fffaf0','off white':'#f8f4e8',
+  'black':'#1a1a1a','charcoal melange':'#4a4a4a','ch. melange':'#4a4a4a','c. melange':'#4a4a4a','grey melange':'#a9a9a9','g. melange':'#a9a9a9','d. grey':'#4f4f4f','dark grey':'#4f4f4f','lt. grey':'#d3d3d3','lt grey':'#d3d3d3','lite grey':'#d3d3d3','m. grey':'#808080','medium grey':'#808080','cool grey':'#9aa0a6','opal grey':'#909090','cement grey':'#a6a6a6','st. grey':'#7f8c8d',
+  'beige':'#d8c4a0','lite beige':'#ead9bd','dark beige':'#9f7f5f','sand':'#c2b280','khakki':'#c3b091','kakki':'#c3b091','brown':'#6b4226','caramel':'#c8956a','honey brown':'#a0522d','liver':'#674c47','tea rose':'#d7a6a0','onion':'#b76e79','dusk':'#696969'
+};
+
+function shadeHex(name) {
+  const key = String(name).trim().toLowerCase();
+  return COLOR_HEX_BY_NAME[key] || '#b8a78f';
+}
+
+function shadeList(items) {
+  return items.map(([no, name]) => ({ no, name, hex: shadeHex(name) }));
+}
+
+function fabricShades(id) {
+  const source = fabrics.find(item => item.id === id);
+  if (!source) return [];
+  return source.colors.map((c, i) => {
+    const detail = colorDetail(c, i);
+    const forcedHex = shadeHex(detail.name);
+    return { no: detail.no, name: detail.name, hex: forcedHex === '#b8a78f' ? (source.colorHex[i] || forcedHex) : forcedHex };
+  });
+}
+
+const singleJersey160 = shadeList([[1,'Mustard'],[2,'D. Grey'],[3,'G. Glow'],[4,'Red'],[5,'Blue Surff'],[6,'Navy'],[7,'Nilack'],[8,'Royal Blue'],[9,'Ocean Blue'],[10,'Saffron'],[11,'St. Blue'],[12,'Brick'],[13,'St. Grey'],[14,'Pt. Blue'],[15,'Plum'],[16,'Maroon'],[17,'Ice Blue'],[18,'Olive'],[19,'Mint Green'],[20,'Ramar Green'],[21,'Moss Green'],[22,'Brown'],[23,'Lt. Grey'],[24,'Le. Yellow']]);
+const singleJersey180 = shadeList([[1,'Mustard'],[2,'D. Grey'],[3,'G. Glow'],[4,'Red'],[5,'Blue Surff'],[6,'Navy'],[7,'Nilack'],[8,'Royal Blue'],[9,'Ocean Blue'],[10,'Saffron'],[11,'St. Blue'],[12,'Brick'],[13,'St. Grey'],[14,'Pt. Blue'],[15,'Plum'],[16,'Maroon'],[17,'Ice Blue'],[18,'Olive'],[19,'Mint Green'],[20,'Ramar Green'],[21,'Moss Green'],[22,'Brown'],[23,'Lt. Grey'],[24,'Le. Yellow'],[25,'A. Green'],[26,'Black'],[27,'Winter Green'],[28,'Dusk'],[29,'White'],[30,'Ch. Melange'],[31,'G. Melange'],[32,'D. Mustard'],[33,'Half White'],[34,'T Top Green'],[35,'Lt. Orange'],[36,'Cream'],[37,'Neon Green'],[38,'Opal Grey'],[39,'Red Meroon'],[40,'Lavendor'],[41,'Blue Moon'],[42,'Honey Brown'],[43,'Onion'],[44,'Mid Blue'],[45,'Bright Green'],[46,'Dark Beige'],[47,'Bottle Green'],[48,'Liver'],[49,'Orange'],[50,'Pak. Green'],[51,'Beige'],[52,'Royal Premium'],[53,'Kakki'],[54,'Sand'],[55,'Army'],[56,'Wine'],[57,'Pista'],[58,'M. Grey'],[59,'Cool Grey'],[60,'Dark Olive']]);
+const loopknitRaisedShades = shadeList([[1,'Mango Yellow'],[2,'Navy'],[3,'Cement Grey'],[4,'Red'],[5,'Meroon'],[6,'White'],[7,'Royal Blue'],[8,'Cream'],[9,'Tea Rose'],[10,'Black'],[11,'Jade Lime'],[12,'Grapewine'],[13,'Olive'],[14,'Lavender'],[15,'Apple Butter'],[16,'Denim Green'],[17,'Purple'],[18,'Lite Purple'],[19,'Aqua Green'],[20,'Dark Orange'],[21,'Caramel'],[22,'Cidal'],[23,'Orange'],[24,'Lite Grey'],[25,'Dark Purple'],[26,'Airforce Blue'],[27,'Steel Grey'],[28,'Lite Beige'],[29,'Pak. Green'],[30,'Half White'],[31,'Dk Mustard'],[32,'Le. Yellow'],[33,'Pt. Blue']]);
+
+const fabricColorCatalog = {
+  'single-jersey': {
+    '160': singleJersey160,
+    '180': singleJersey180,
+    '210': fabricShades('jersey'),
+    '240': fabricShades('jersey'),
+    '280': fabricShades('jersey')
+  },
+  'loopknit-unraised': {
+    '240': fabricShades('loopknit-unraised'),
+    '260': fabricShades('loopknit-unraised')
+  },
+  'loopknit-raised': {
+    '300': loopknitRaisedShades,
+    '330': loopknitRaisedShades
+  },
+  'airtex': {
+    '220': fabricShades('airtex-220'),
+    '240': fabricShades('airtex-240'),
+    '280': fabricShades('airtex-280')
+  },
+  'interlock': {
+    '330': fabricShades('interlock')
+  },
+  'lycra-jersey': {
+    '180': fabricShades('lycra')
+  }
+};
+
+const modalFabricMap = {
+  jersey: { fabricType:'single-jersey', gsms:['160','180','210','240','280'] },
+  'loopknit-unraised': { fabricType:'loopknit-unraised', gsms:['240','260'] },
+  'loopknit-raised': { fabricType:'loopknit-raised', gsms:['300','330'] },
+  'airtex-220': { fabricType:'airtex', gsms:['220'] },
+  'airtex-240': { fabricType:'airtex', gsms:['240'] },
+  'airtex-280': { fabricType:'airtex', gsms:['280'] },
+  interlock: { fabricType:'interlock', gsms:['330'] },
+  lycra: { fabricType:'lycra-jersey', gsms:['180'] }
+};
+
 const availableFabrics = [
   {name:'Lycra Jersey',gsm:'180 GSM',detail:'100% Biowash · Premium Soft'},
   {name:'Airtex',gsm:'220 GSM',detail:'Soft Flow · Breathable Mesh'},
@@ -740,7 +823,7 @@ const availableFabrics = [
 
 function renderFabricGrid(filter=null) {
   const grid = document.getElementById('fabricGrid');
-  const filtered = filter ? fabrics.filter(f => f.colors.includes(filter)) : fabrics;
+  const filtered = filter ? fabrics.filter(f => fabricHasColorFamily(f.id, filter)) : fabrics;
   grid.innerHTML = filtered.map((f,i) => `
     <div class="fabric-card reveal rd${(i%3)+1}" onclick="openModal('${f.id}')">
       <div class="fc-img">
@@ -772,6 +855,13 @@ function renderAF() {
 }
 
 let activeColor = null;
+function fabricHasColorFamily(fabricId, family) {
+  const config = modalFabricMap[fabricId];
+  if (!config) return false;
+  return config.gsms.some(gsm => getColorSet(config.fabricType, gsm).some(shade =>
+    String(shade.name).toLowerCase().includes(family)
+  ));
+}
 function filterColor(color, el) {
   if (activeColor === color) { resetFilter(); return; }
   activeColor = color;
@@ -779,14 +869,18 @@ function filterColor(color, el) {
   el.classList.add('active');
   renderFabricGrid(color);
 }
+function resetFilter() {
+  activeColor = null;
+  document.querySelectorAll('.cf-swatch').forEach(s => s.classList.remove('active'));
+  renderFabricGrid();
+}
 function isLightColor(hex) {
-  // Convert hex to RGB
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) return false;
   const r = parseInt(hex.slice(1,3), 16);
   const g = parseInt(hex.slice(3,5), 16);
   const b = parseInt(hex.slice(5,7), 16);
-  // Calculate brightness (YIQ formula)
   const brightness = (r * 299 + g * 587 + b * 114) / 1000;
-  return brightness > 200; // Consider light if brightness > 200
+  return brightness > 200;
 }
 
 function selectColor(element, index) {
@@ -804,15 +898,68 @@ function selectColor(element, index) {
   element.setAttribute('data-selected', 'true');
 }
 
+function normalizeGSM(gsm='') {
+  const match = String(gsm).match(/\d{3}/);
+  return match ? match[0] : '';
+}
+
+function getColorSet(fabricType, gsm='') {
+  const gsmKey = normalizeGSM(gsm);
+  return (fabricColorCatalog[fabricType] && fabricColorCatalog[fabricType][gsmKey]) || [];
+}
+
+function colorCardMarkup(shade, className='color-item', onClick='') {
+  const title = `Shade ${shade.no} - ${shade.name}`;
+  const border = isLightColor(shade.hex) ? 'border:2px solid #cfc7b8;' : '';
+  return `<div class="${className}" title="${title}" data-color="${title}" ${onClick}>
+    <div class="color-swatch" style="background:${shade.hex};${border}"></div>
+    <div class="color-label"><strong>${shade.no}</strong><br>${shade.name}</div>
+  </div>`;
+}
+
+function getModalColorData(fabric, gsm='') {
+  const config = modalFabricMap[fabric.id];
+  if (!config) return { fabricType:'', gsms:[], selectedGSM:'', colors:[] };
+  const selectedGSM = normalizeGSM(gsm) || config.gsms[0];
+  return {
+    fabricType: config.fabricType,
+    gsms: config.gsms,
+    selectedGSM,
+    colors: getColorSet(config.fabricType, selectedGSM)
+  };
+}
+
+function renderModalColors(fabricId, gsm='') {
+  const f = fabrics.find(x => x.id === fabricId);
+  const grid = document.getElementById('colorGrid');
+  const count = document.getElementById('modalColorCount');
+  if (!f || !grid) return;
+  const modalColorData = getModalColorData(f, gsm);
+  if (count) count.textContent = `${modalColorData.colors.length}+`;
+  grid.dataset.colorKey = `${modalColorData.fabricType}-${modalColorData.selectedGSM}`;
+  grid.innerHTML = `<input class="color-search" type="text" placeholder="Search colours..." oninput="filterColorItems(this)">`;
+  const renderKey = grid.dataset.colorKey;
+  requestAnimationFrame(() => {
+    if (grid.dataset.colorKey !== renderKey) return;
+    grid.insertAdjacentHTML('beforeend', modalColorData.colors.map((shade, i) =>
+      colorCardMarkup(shade, 'color-item', `onclick="selectColor(this, ${i})" data-selected="false"`)
+    ).join(''));
+  });
+}
+
 function openModal(id) {
   const f = fabrics.find(x => x.id === id);
   if (!f) return;
+  const modalColorData = getModalColorData(f);
   document.getElementById('modalImg').innerHTML = `
     <button class="modal-close" onclick="closeModal()">✕</button>
     <img src="${f.img}" alt="${f.name}" style="width:100%;height:100%;object-fit:cover;display:block">`;
   
-  const colorGrid = Array.isArray(f.colors) && f.colors.length > 0
-    ? `<div style="margin-bottom:20px"><h4 style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:600">Available Colours</h4><div class="color-grid" id="colorGrid"><input class="color-search" type="text" placeholder="Search colours..." oninput="filterColorItems(this)">${f.colors.map((c,i)=>{ const detail = colorDetail(c, i); const hex = f.colorHex[i] || '#ddd'; return `<div class="color-item" title="${detail.title}" data-color="${detail.title}" onclick="selectColor(this, ${i})" data-selected="false"><div class="color-swatch" style="background:${hex}; ${isLightColor(hex) ? 'border: 2px solid #ccc;' : ''}"></div><div class="color-label"><strong>${detail.no}</strong><br>${detail.name}</div></div>`; }).join('')}</div></div>`
+  const gsmSelect = modalColorData.gsms.length > 1
+    ? `<select class="modal-gsm-select" onchange="renderModalColors('${f.id}', this.value)">${modalColorData.gsms.map(g => `<option value="${g}" ${g === modalColorData.selectedGSM ? 'selected' : ''}>${g} GSM</option>`).join('')}</select>`
+    : '';
+  const colorGrid = modalColorData.colors.length > 0
+    ? `<div style="margin-bottom:20px"><h4 style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:600">Available Colours</h4>${gsmSelect}<div class="color-grid" id="colorGrid"></div></div>`
     : '';
   
   document.getElementById('modalContent').innerHTML = `
@@ -822,7 +969,7 @@ function openModal(id) {
     <div class="modal-specs">
       <div class="spec-cell"><div class="spec-l">GSM Range</div><div class="spec-v">${f.gsm}</div></div>
       <div class="spec-cell"><div class="spec-l">Finish</div><div class="spec-v">${f.finish}</div></div>
-      <div class="spec-cell"><div class="spec-l">Colours</div><div class="spec-v">${f.colors.length}+</div></div>
+      <div class="spec-cell"><div class="spec-l">Colours</div><div class="spec-v" id="modalColorCount">${modalColorData.colors.length}+</div></div>
     </div>
     <div class="modal-uses"><h4>Ideal For</h4>
       <div class="use-tags">${f.uses.map(u=>`<div class="use-tag">${u}</div>`).join('')}</div>
@@ -833,6 +980,7 @@ function openModal(id) {
     </div>`;
   document.getElementById('modalOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
+  renderModalColors(f.id, modalColorData.selectedGSM);
 }
 function closeModal() {
   document.getElementById('modalOverlay').classList.remove('open');
@@ -901,7 +1049,8 @@ function fabricOptionsMarkup() {
 
 function getFabricForSelection(fabricType, gsm='') {
   if (fabricType === 'single-jersey') return fabrics.find(f => f.id === 'jersey');
-  if (fabricType === 'loopknit-unraised' || fabricType === 'loopknit-raised') return fabrics.find(f => f.id === 'loopknit-unraised');
+  if (fabricType === 'loopknit-unraised') return fabrics.find(f => f.id === 'loopknit-unraised');
+  if (fabricType === 'loopknit-raised') return fabrics.find(f => f.id === 'loopknit-raised');
   if (fabricType === 'airtex') {
     if (String(gsm).includes('240')) return fabrics.find(f => f.id === 'airtex-240');
     if (String(gsm).includes('280')) return fabrics.find(f => f.id === 'airtex-280');
@@ -936,23 +1085,26 @@ function renderFabricColorOptions(container, fabricType, gsm='') {
     container.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:12px;text-align:center;padding:20px">Select a fabric type first</p>';
     return;
   }
+  if (fabricType !== 'other' && !normalizeGSM(gsm)) {
+    container.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:12px;text-align:center;padding:20px">Select GSM to view matching colours</p>';
+    return;
+  }
 
-  const selectedFabric = getFabricForSelection(fabricType, gsm);
-  if (!selectedFabric || !selectedFabric.colors || selectedFabric.colors.length === 0) {
+  const colors = getColorSet(fabricType, gsm);
+  if (colors.length === 0) {
     container.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:12px;text-align:center;padding:20px">No colours available</p>';
     return;
   }
 
-  container.innerHTML = `<input class="color-search" type="text" placeholder="Search colours..." oninput="filterColorItems(this)">` + selectedFabric.colors.map((c, i) => {
-    const detail = colorDetail(c, i);
-    const swatch = selectedFabric.colorHex[i] || '#ddd';
-    return `
-      <div class="color-option" onclick="this.classList.toggle('selected')" title="${detail.title}" data-color="${detail.title}">
-        <div style="width:36px;height:36px;border-radius:50%;background:${swatch};border:2px solid var(--border);box-shadow:0 2px 6px rgba(0,0,0,.1);"></div>
-        <span style="font-size:10px;font-weight:600;text-align:center;line-height:1.2;color:var(--dark)"><strong>${detail.no}</strong><br>${detail.name}</span>
-      </div>
-    `;
-  }).join('');
+  container.dataset.colorKey = `${fabricType}-${normalizeGSM(gsm)}`;
+  container.innerHTML = `<input class="color-search" type="text" placeholder="Search colours..." oninput="filterColorItems(this)">`;
+  const renderKey = container.dataset.colorKey;
+  requestAnimationFrame(() => {
+    if (container.dataset.colorKey !== renderKey) return;
+    container.insertAdjacentHTML('beforeend', colors.map(shade =>
+      colorCardMarkup(shade, 'color-option', 'onclick="this.classList.toggle(\'selected\')"')
+    ).join(''));
+  });
 }
 
 function updateGSMOptions() {
@@ -1156,6 +1308,7 @@ function closeMobNav() { document.getElementById('mobNav').classList.remove('ope
 
 renderFabricGrid();
 renderAF();
+updateFabricColors();
 observeReveal();
 </script>
 </body>
